@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: buylow-blackboard
+    runtime: image
+    plan: starter
+    region: singapore   # nearest Render region to Blackboard's servers (Tokyo)
+    numInstances: 1
+    image:
+      url: docker.io/exitant/buylow-blackboard:latest
+    disk:
+      name: buylow-blackboard-state
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: BLACKBOARD_API_KEY
+        sync: false
+      - key: BLACKBOARD_API_SECRET
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
